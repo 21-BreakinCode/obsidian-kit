@@ -29,4 +29,4 @@ Invoke one directly as `/obsidian-kit:<skill>`, or let it activate automatically
 
 ---
 
-Part of the [21-cc-plugins](../README.md) marketplace. Generated from `content/plugins.content.json` + command frontmatter — do not edit by hand.
+Part of the [21-cc-plugins](https://github.com/21-BreakinCode/cc-plugins) marketplace.
