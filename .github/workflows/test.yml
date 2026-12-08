@@ -1,0 +1,15 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: for t in $(find hooks scripts -name "test_*.py"); do echo "== $t"; (cd "$(dirname "$t")" && python3 "$(basename "$t")"); done
+      - run: for t in tests/session/*.sh; do echo "== $t"; bash "$t"; done
