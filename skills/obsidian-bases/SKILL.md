@@ -593,6 +593,16 @@ formulas:
   total: "price * quantity"
 ```
 
+### Views and the CLI
+
+Obsidian 1.14 shows these behaviors.
+
+**A view that filters on `this.file` shows 0 results**: if you open the `.base` file directly, `this` is the base file, not a note that embeds it. Put a view without `this`, such as "All cards", first in the `views` list. An open tab keeps its last view, so after you reorder the views, close the tab and open it again.
+
+**Kanban DOM counts are too low**: a kanban view renders only the columns in the viewport, so a count of the column or card elements in the DOM misses the rest. Read the "N results" header, or list the files with `obsidian base:query file=<name>.base view="<view>" format=paths`.
+
+**`obsidian base:query` can hang for minutes**: a run in the background, for example from a subagent, can leave a live process. Before you report that nothing runs, look for a leftover process with `ps`, for example `pgrep -fl 'base:query'`.
+
 ## References
 
 - [Bases Syntax](https://help.obsidian.md/bases/syntax)
