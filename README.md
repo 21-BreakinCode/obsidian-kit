@@ -12,10 +12,10 @@ claude plugin install obsidian-kit@21-cc-plugins
 
 ## Skills
 
-Invoke one directly as `/obsidian-kit:<skill>`, or let it activate automatically when relevant.
+Most skills activate when relevant, or run as `/obsidian-kit:<skill>`. The lines below name the exceptions.
 
 - **`audit-tags`** — Audit the vault's tags against the approved taxonomy and apply one approved plan. Runs only when you type it.
-- **`bases-pitfalls`** — Known traps of Obsidian Bases. Claude loads it when a view or a query misbehaves.
+- **`bases-pitfalls`** — Known traps of Obsidian Bases. Only Claude loads it, when a view or a query misbehaves.
 - **`excali`** — Create or refine an Obsidian Excalidraw drawing in the vault house style.
 - **`format-note`** — Write or check Obsidian notes by note-type (map, concept, takeaway, literature, fleeting).
 - **`session-wrap-up`** — Reflect on a session and list candidate take-away topics. Runs only when you type it.

@@ -12,7 +12,7 @@ CHINESE_RULE = "用標準繁體中文撰寫技術文件"
 events = json.loads((HOOKS_DIR / "hooks.json").read_text(encoding="utf-8"))["hooks"]
 commands = [hook["command"] for groups in events.values() for group in groups for hook in group["hooks"]]
 assert list(events) == ["SessionStart"], f"only SessionStart may start a process: {list(events)}"
-assert commands == ["python3 ${CLAUDE_PLUGIN_ROOT}/hooks/session-start.py"], commands
+assert commands == ['python3 "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.py"'], commands
 
 
 def run_hook(cwd: Path, **extra_env: str) -> str:
