@@ -24,7 +24,7 @@ Name: `00__map__<series-folder-name>.md`, inside the series folder.
 
 ## concept
 
-Any name. One screen: 45 body lines at most.
+Any name. One screen: 50 body lines at most.
 
 ```
 #tag/a

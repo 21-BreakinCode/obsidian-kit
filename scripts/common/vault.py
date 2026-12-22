@@ -25,7 +25,7 @@ def find_vault_root(start: Path) -> Path:
 def load_config(vault_root: Path) -> dict:
     config_path = vault_root / CONFIG_NAME
     if not config_path.is_file():
-        raise VaultConfigError(f"create {config_path} first (see the spec's Vault config section)")
+        raise VaultConfigError(f"create {config_path} first, with the keys: {', '.join(REQUIRED_KEYS)}")
     try:
         config = json.loads(config_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as decode_error:

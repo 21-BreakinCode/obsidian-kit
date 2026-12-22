@@ -10,10 +10,10 @@ rules:
 
 | Rule | Requirement |
 |---|---|
-| R1 | card ≤ 50 lines (hard) |
+| R1 | card body ≤ 50 lines, without frontmatter (hard) |
 | R2 | ≥ 1 `#domain/...` tag line |
 | R3 | ≥ 2 `[[wiki-links]]` |
-| R4 | a `**From this session:**` line |
+| R4 | a `> [!example] From this session` callout |
 | R5 | `Sources:` lists ≤ 3 URLs |
 | R6 | `Sources:` lists ≥ 1 URL |
 
@@ -25,7 +25,7 @@ judge (see below).
 ## Run the deterministic check
 
 ```bash
-bash obsidian-kit/tests/session/test_card_conformance.sh
+bash tests/session/test_card_conformance.sh
 ```
 
 Scores the committed golden cards in `fixtures/golden-cards/` and asserts
@@ -35,7 +35,7 @@ scorer logic and that the reference cards still satisfy the contract.
 Score an arbitrary card directory directly:
 
 ```bash
-bash obsidian-kit/tests/session/score_cards.sh /path/to/cards
+bash tests/session/score_cards.sh /path/to/cards
 ```
 
 ## Full regression after editing the skills
@@ -47,7 +47,7 @@ fixture and re-scores. This step needs an agent/LLM, not plain CI:
    `skills/session-pick-up/SKILL.md` + `references/card-format.md`, the fixed
    `fixtures/session.md`, and the numbered topics in `fixtures/wrapup.md`.
    Require live web sources. Write one card per file to a temp dir.
-2. Score: `bash obsidian-kit/tests/session/score_cards.sh <tmpdir>`. Expect
+2. Score: `bash tests/session/score_cards.sh <tmpdir>`. Expect
    `objective_score 10.0`, `hard_violations 0`.
 3. LLM-judge each card: `one_concept` in {0,1}, `atomic` in [1,10]. Check
    the `Sources:` URLs are real and actually support the card.

@@ -3,9 +3,9 @@
 Conventions for every plugin of the `21-cc-plugins` marketplace. Each plugin lives
 in its own repository. Follow these for any change.
 
-## 1. Reference bundled files via `${CLAUDE_PLUGIN_ROOT}` (CRITICAL)
+## 1. Reference bundled files via `${CLAUDE_PLUGIN_ROOT}`
 
-A plugin's commands, agents, and skills MUST locate their own bundled files
+A plugin's commands, agents, and skills locate their own bundled files
 (`lib/`, `templates/`, `skills/`, …) through the `${CLAUDE_PLUGIN_ROOT}`
 environment variable — never by searching the plugins directory.
 
@@ -38,9 +38,9 @@ changes, when the plugin is symlinked, and (worst) when it points at a *differen
 plugin that may not be installed. `${CLAUDE_PLUGIN_ROOT}` is the documented,
 portable path Claude Code injects for plugin execution.
 
-## 2. Never reach across plugin boundaries (CRITICAL)
+## 2. Never reach across plugin boundaries
 
-A plugin MUST NOT source another plugin's libs, dispatch another plugin's agents,
+A plugin must not source another plugin's libs, dispatch another plugin's agents,
 or depend on another plugin's skills. Claude Code has **no plugin dependency
 mechanism**, so a cross-plugin reference is silently fragile — it works only while
 the other plugin happens to be installed at the expected path.
@@ -65,15 +65,15 @@ from this repository.
 ## 4. Version every shipped change
 
 When a plugin's behavior changes, bump its version in
-`<plugin>/.claude-plugin/plugin.json`. That is the only place for the version: an
-entry in `.claude-plugin/marketplace.json` has no `version`. Claude Code reads
+`.claude-plugin/plugin.json`. That is the only place for the version: an
+entry in the hub's `.claude-plugin/marketplace.json` has no `version`. Claude Code reads
 `plugin.json` first, and `claude plugin validate` reports a second, different
 version as an error. Marketplaces compare versions to offer `plugin update`, so
 an un-bumped change never reaches installed users.
 
 ## 5. Update the changelog on every version bump
 
-Every plugin has a `<plugin>/CHANGELOG.md`. When a version is bumped, add a new
+Every plugin has a `CHANGELOG.md` at its repository root. When a version is bumped, add a new
 entry **at the top** (newest first) following this format:
 
 ```markdown
