@@ -54,6 +54,8 @@ with tempfile.TemporaryDirectory() as temp:
     except VaultConfigError as missing:
         assert ".obsidian-kit.json" in str(missing)
     (vault_root / ".obsidian-kit.json").write_text(json.dumps({"taxonomyPath": "t.md"}))
+    (vault_root / "a" / ".obsidian").mkdir()
+    assert find_vault_root(vault_root / "a" / "b") == vault_root, "a nested .obsidian must not hide the settings file"
     try:
         load_config(vault_root)
         raise AssertionError("expected VaultConfigError for missing keys")

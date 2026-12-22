@@ -2,6 +2,8 @@
 
 Usage (from the vault root): python3 apply.py <work-dir>
 """
+from __future__ import annotations
+
 import csv
 import json
 import shutil

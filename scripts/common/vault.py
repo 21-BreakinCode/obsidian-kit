@@ -16,7 +16,12 @@ class VaultConfigError(RuntimeError):
 
 
 def find_vault_root(start: Path) -> Path:
-    for folder in (start, *start.parents):
+    """A vault can hold nested .obsidian folders, so the settings file marks the root before .obsidian does."""
+    folders = (start, *start.parents)
+    for folder in folders:
+        if (folder / CONFIG_NAME).is_file():
+            return folder
+    for folder in folders:
         if (folder / ".obsidian").is_dir():
             return folder
     raise VaultConfigError(f"no .obsidian/ folder at or above {start}")

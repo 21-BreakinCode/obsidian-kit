@@ -1,4 +1,6 @@
 """Classify vault tags into false, merged-back, typo, duplicate, singleton, and off-taxonomy."""
+from __future__ import annotations
+
 import re
 
 HEX_WITH_DIGIT = re.compile(r"^(?=.*\d)[0-9a-f]{6,7}$", re.IGNORECASE)
