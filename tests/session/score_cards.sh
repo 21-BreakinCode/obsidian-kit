@@ -8,15 +8,15 @@
 #
 # Checks the MECHANICAL per-card requirements only (the LLM judge handles
 # "one concept", "atomic/reusable", and whether the sources are REAL/relevant):
-#   R1  card is <= 50 lines              (hard requirement)
+#   R1  card body is <= 50 lines, without frontmatter (hard requirement)
 #   R2  card has >= 1 tag line (#domain/..., a single '#', not a '##' header)
 #   R3  card has >= 2 [[wiki-links]]
-#   R4  card has a "From this session:" line
+#   R4  card has a "> [!example] From this session" callout
 #   R5  Sources line lists <= 3 URLs     (ceiling)
 #   R6  Sources line lists >= 1 URL      (floor — cards must cite sources)
 #
 # objective_score = 10 * (passed checks) / (6 * num_cards)   [0..10, higher better]
-# hard_violations = number of cards exceeding 50 lines        [lower better, target 0]
+# hard_violations = number of cards exceeding 50 body lines      [lower better, target 0]
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 CARDS_DIR="${1:-${SCRIPT_DIR}/fixtures/golden-cards}"
@@ -43,14 +43,15 @@ details = []
 for f in files:
     text = open(f, encoding="utf-8").read()
     lines = text.splitlines()
-    nlines = len(lines)
+    body = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.DOTALL)
+    nlines = len(body.strip("\n").splitlines())
 
     r1 = nlines <= 50
     if not r1:
         hard_violations += 1
     r2 = any(re.match(r'^#[^#\s]', ln) for ln in lines)
     r3 = len(re.findall(r'\[\[[^\]]+\]\]', text)) >= 2
-    r4 = 'from this session:' in text.lower()
+    r4 = '> [!example] from this session' in text.lower()
     src = [ln for ln in lines if ln.lower().startswith('sources:')]
     nurls = len(re.findall(r'https?://', src[0])) if src else 0
     r5 = nurls <= 3

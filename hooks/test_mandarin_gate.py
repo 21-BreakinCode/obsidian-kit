@@ -1,4 +1,4 @@
-"""Self-check for gate A: python3 obsidian-kit/hooks/test_mandarin_gate.py"""
+"""Self-check for gate A: python3 hooks/test_mandarin_gate.py"""
 import importlib.util
 import os
 import subprocess

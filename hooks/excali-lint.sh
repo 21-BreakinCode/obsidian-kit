@@ -37,7 +37,7 @@ fi
 if [ "$lint_status" -ne 0 ]; then
   reminder="excalidraw-lint could not run (is Obsidian open?). Use /obsidian-kit:update-excali to lint and render $vault_relative_path."
 else
-  reminder="Drawing $vault_relative_path passed geometry lint. Per /obsidian-kit:update-excali, render it and score it with references/excali-rubric.md before finishing."
+  reminder="Drawing $vault_relative_path passed geometry lint. Per /obsidian-kit:update-excali, render it and score it with ${CLAUDE_PLUGIN_ROOT}/references/excali-rubric.md before finishing."
 fi
 node -e 'process.stdout.write(JSON.stringify({hookSpecificOutput:{hookEventName:"PostToolUse",additionalContext:process.argv[1]}}))' "$reminder"
 exit 0

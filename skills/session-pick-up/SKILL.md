@@ -33,10 +33,11 @@ No confirmation gate. Resolve the numbers and produce cards directly. Read `refe
 
 1. **Session case:** identify what actually happened in THIS session that surfaced the topic (the concrete example, bug, or decision).
 2. **Web sources:** `WebSearch` for the topic, `WebFetch` candidates to confirm relevance, keep the ≤3 most relevant. ≤3 PER TOPIC.
-3. **Vault grounding:** read `typeFolders` from `.obsidian-kit.json` at the vault
-   root, the same source Phase 3 writes through, and `Glob` `*.md` filenames
-   under the folders mapped to `concept` or `takeaway`. Never read vault file
-   contents. Reuse existing titles for `[[links]]` and matching tags.
+3. **Vault grounding:** read `typeFolders` and `taxonomyPath` from `.obsidian-kit.json`
+   at the vault root, the same source Phase 3 writes through. `Glob` `*.md` filenames
+   under the folders mapped to `concept` or `takeaway`, and reuse existing titles for
+   `[[links]]`. Take tags from the `## Allowed` table of the file at `taxonomyPath`.
+   Never read the contents of any other vault file.
 4. **Atomic cards:** one concept per card, ≤50 lines each. Split a multi-concept topic into multiple cards. That topic's ≤3 sources are shared across its cards.
 
 ## Phase 2 — Output

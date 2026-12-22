@@ -63,7 +63,7 @@ listed below.
 
 ## One-screen budget
 
-Zettelkasten permanent notes must fit on one screen (~40 lines). When adding
+Zettelkasten permanent notes must fit on one screen (50 body lines at most). When adding
 a diagram, **tighten the prose** to compensate:
 
 - When the nesting diagram already shows X wrapping Y, drop redundant words

@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.note_text import read_property, split_frontmatter  # noqa: E402
 from common.vault import VaultConfigError, find_vault_root, is_in_scope, load_config  # noqa: E402
 
-ONE_SCREEN_LINES = 45
+ONE_SCREEN_LINES = 50
 TAG_LINE = re.compile(r"^#[^\s#]")
 # A non-empty frontmatter `tags` property: `tags: a`, `tags: [a]`, or a `- a` list below `tags:`.
 FRONTMATTER_TAGS = re.compile(r"^tags:[ \t]*(\[\s*[^\]\s]|[^\s\[]|\n[ \t]*-[ \t]*\S)", re.MULTILINE)

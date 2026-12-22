@@ -13,7 +13,7 @@ a study card, a flowchart, an architecture map, a timeline, or a comparison.
 2. **A region is one idea with its heading directly on top.** The heading sits right
    above its content, left edges aligned, `blockGap` below it. Never put a heading in one
    column and its content in another. If reading order matters, use `kit.heading` with a
-   circled number. A comparison or table is ONE region (see `references/kit.md`).
+   circled number. A comparison or table is ONE region (see `references/excali-kit.md`).
    A drawing with only one region uses the page title as its heading.
 3. **Colors carry meaning.** The stored values are light-theme colors that render correctly in dark.
    - `body` #1e1e1e: text.
