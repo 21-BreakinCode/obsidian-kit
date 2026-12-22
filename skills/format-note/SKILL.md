@@ -1,6 +1,6 @@
 ---
 name: format-note
-description: Write or check Obsidian notes by note-type (map, concept, takeaway, literature, fleeting). Each type keeps one fixed format, with compact ASCII diagrams and callouts that make notes scannable. When creating or editing a note inside the vault's noteFormatFolders, such as Zettelkasten notes, use this proactively. Also trigger on "format note", "check note format", "visualize", "add diagrams", "加圖", "refine notes", or "make scannable".
+description: Write or check notes in the vault by note-type (map, concept, takeaway, literature, fleeting). Use for any note in the noteFormatFolders, such as Zettelkasten, or on "format note", "add diagrams", "加圖", "make scannable".
 argument-hint: "[vault-relative path or folder]"
 ---
 
@@ -25,4 +25,5 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/note-formats.md` and
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/notes/check_note.py "<path|folder>"`.
 2. Show the failing notes grouped by rule.
 3. Propose the fixes for each note. Write only after the user approves.
-4. A note with an unset note-type needs `/obsidian-kit:migrate-notes` first.
+4. For a note with an unset note-type, pick the type as step 1 of inline mode says. Propose it
+   with the other fixes.

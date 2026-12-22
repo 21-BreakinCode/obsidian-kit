@@ -1,7 +1,7 @@
-"""Deterministic layout lint for Excalidraw drawings (obsidian-kit create-excali and update-excali).
+"""Deterministic layout lint for Excalidraw drawings (obsidian-kit excali skill).
 
 Usage: python3 lint.py <vault-relative .excalidraw.md> [--json]
-Exit 0 = clean or warnings only, 2 = errors (hook feeds them back to Claude), 1 = could not run.
+Exit 0 = clean or warnings only, 2 = errors, 1 = could not run.
 """
 import argparse
 import json
