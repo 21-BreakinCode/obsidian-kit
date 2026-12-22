@@ -73,6 +73,9 @@ def main() -> int:
         print(config_error, file=sys.stderr)
         return 1
     target = vault_root / sys.argv[1]
+    if not target.exists():
+        print(f"not found in the vault {vault_root}: {sys.argv[1]}", file=sys.stderr)
+        return 1
     notes = sorted(target.rglob("*.md")) if target.is_dir() else [target]
     failing_count = 0
     for note in notes:
@@ -85,7 +88,7 @@ def main() -> int:
             continue
         note_type = read_property(frontmatter, "note-type")
         if note_type is None:
-            print(f"{relative_path}\tunset note-type (run /obsidian-kit:migrate-notes)")
+            print(f"{relative_path}\tunset note-type (map, concept, takeaway, literature, or fleeting)")
             failing_count += 1
             continue
         is_type_folder = note.parent.relative_to(vault_root).as_posix() in config["typeFolders"]

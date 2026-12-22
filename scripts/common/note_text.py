@@ -1,4 +1,6 @@
 """Split a note into frontmatter and body, and read one frontmatter property."""
+from __future__ import annotations
+
 import re
 
 FRONTMATTER_OPEN = "---\n"

@@ -4,7 +4,7 @@ Usage: python3 build.py <layout.js> <vault-relative drawing .md> [--overwrite]
 
 The layout script runs with `ea` (ExcalidrawAutomate) and `kit` (style_kit.js) in scope,
 may use `await`, and must not call ea.create itself. --overwrite moves an existing drawing
-to the system trash first (recoverable), because the vault has no version control.
+to the system trash (recoverable), but only after the layout script has run without an error.
 """
 import argparse
 import sys
@@ -21,12 +21,12 @@ KIT_FILES = ("style_kit.js", "style_kit_diagrams.js")
 CREATE_DRAWING_JS = """
 const existing = app.vault.getAbstractFileByPath(args.drawingPath);
 if (existing && !args.overwrite) throw new Error('drawing exists, pass --overwrite: ' + args.drawingPath);
-if (existing) await app.vault.trash(existing, true);
 ea.reset();
 ea.setTheme(args.theme);
 %(kit)s
 await (async () => { %(layout)s })();
 kit.placeLabels();
+if (existing) await app.vault.trash(existing, true);
 const created = await ea.create({filename: args.fileName, foldername: args.folder, onNewPane: false, silent: true});
 return {path: typeof created === 'string' ? created : created.path, elements: ea.getElements().length};
 """

@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
-"""SessionStart: in an Obsidian vault, prime Claude to use the obsidian CLI as the source of truth."""
+"""SessionStart: in an Obsidian vault, add the obsidian CLI primer and the Traditional Chinese writing rules.
+
+Set OBSIDIAN_KIT_MANDARIN=0 to leave out the Chinese rules.
+"""
 import json
+import os
 import sys
 from pathlib import Path
+
+HOOKS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(HOOKS_DIR.parent / "scripts"))
+from common.vault import VaultConfigError, find_vault_root  # noqa: E402
 
 PRIMER = """This project is an Obsidian vault (obsidian-kit).
 - The `obsidian` CLI is the source of truth for vault operations. If unsure or a command fails, run `obsidian help <cmd>`.
@@ -18,9 +26,11 @@ PRIMER = """This project is an Obsidian vault (obsidian-kit).
 - For a web page, prefer `defuddle parse <url> --md` over WebFetch (install: npm install -g defuddle)."""
 
 try:
-    working_directory = Path(json.load(sys.stdin).get("cwd", "."))
-except (json.JSONDecodeError, AttributeError):
+    find_vault_root(Path(json.load(sys.stdin).get("cwd", ".")))
+except (json.JSONDecodeError, AttributeError, VaultConfigError):
     sys.exit(0)
 
-if (working_directory / ".obsidian").is_dir():
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": PRIMER}}))
+context = PRIMER
+if os.environ.get("OBSIDIAN_KIT_MANDARIN") != "0":
+    context += "\n\n" + (HOOKS_DIR / "mandarin-rules.md").read_text(encoding="utf-8")
+print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context}}))
